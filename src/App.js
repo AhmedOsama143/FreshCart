@@ -24,9 +24,9 @@ import Profile from "./components/Profile/Profile";
 import CategoriesBody from "./components/CategoriesBody/CategoriesBody";
 import SpecifCategory from "./components/SpecifCategory/SpecifCategory";
 import SpecifBrand from "./components/SpecifBrand/SpecifBrand";
-import { Offline, Online } from "react-detect-offline";
+// import { Offline, Online } from "react-detect-offline";
 import Footer from "./components/Footer/Footer";
-import OfflinePage from "./components/OfflinePage/OfflinePage";
+// import OfflinePage from "./components/OfflinePage/OfflinePage";
 
 const router = createBrowserRouter([
   {
@@ -157,21 +157,19 @@ function App() {
   return (
     <>
       <UserContextProvider>
-        <Online>
-          <CartContextProvider>
-            <RouterProvider router={router}></RouterProvider>
-            <ToastContainer theme="colored" autoClose={3000} />
-          </CartContextProvider>
-        </Online>
+        <CartContextProvider>
+          <RouterProvider router={router}></RouterProvider>
+          <ToastContainer theme="colored" autoClose={3000} />
+        </CartContextProvider>
       </UserContextProvider>
 
-      <Offline>
+      {/* <Offline>
         <div className="network rounded-3">
           <i className="fas fa-wifi mx-3"></i>
           you are offline
         </div>
         <OfflinePage />
-      </Offline>
+      </Offline> */}
     </>
   );
 }
